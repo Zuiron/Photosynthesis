@@ -26,6 +26,9 @@
     "rei_client": [
       "net.zuiron.photosynthesis.integration.rei.PhotosynthesisREI"
     ],
+    "jei_mod_plugin": [
+      "net.zuiron.photosynthesis.integration.jei.PhotosynthesisJEI"
+    ],
     "modmenu": [
       "net.zuiron.photosynthesis.integration.modmenu.ModMenuIntegration"
     ],
@@ -47,10 +50,10 @@
   "recommends": {
     "create": "*",
     "patchouli": ">=1.20.1-81",
-    "modmenu": ">=7.2.1",
-    "roughlyenoughitems": ">=12.0.634"
+    "modmenu": ">=7.2.1"
   },
   "suggests": {
-    "another-mod": "*"
+    "roughlyenoughitems": ">=12.0.634",
+    "jei": ">=15.20.0.106"
   }
 }

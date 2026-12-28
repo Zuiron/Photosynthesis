@@ -54,9 +54,11 @@ dependencies {
 	modCompileOnly ("me.shedaniel:RoughlyEnoughItems-api-fabric:$rei_version") {
 		exclude(group: "net.fabricmc.fabric-api")
 	}
-	//temporarily disable REI until jei is done.
-	modRuntimeOnly ("me.shedaniel:RoughlyEnoughItems-fabric:$rei_version") {
-		exclude(group: "net.fabricmc.fabric-api")
+	// which one runs in the dev client is set by recipe_viewer in gradle.properties (rei or jei)
+	if (project.recipe_viewer == "rei") {
+		modRuntimeOnly ("me.shedaniel:RoughlyEnoughItems-fabric:$rei_version") {
+			exclude(group: "net.fabricmc.fabric-api")
+		}
 	}
 	modCompileOnly ("me.shedaniel:RoughlyEnoughItems-default-plugin-fabric:$rei_version") {
 		exclude(group: "net.fabricmc.fabric-api")
@@ -70,10 +72,16 @@ dependencies {
 	modApi("com.terraformersmc:modmenu:$modmenu_version")
 
 	// compile against the JEI API but do not include it at runtime
-	modCompileOnlyApi("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}")
+	// must be the -intermediary one, plain common-api uses mojang names and does not compile with yarn
+	modCompileOnlyApi("mezz.jei:jei-${minecraft_version}-common-api-intermediary:${jei_version}")
 	modCompileOnlyApi("mezz.jei:jei-${minecraft_version}-fabric-api:${jei_version}")
 	// at runtime, use the full JEI jar for Fabric
-	//modRuntimeOnly("mezz.jei:jei-${minecraft_version}-fabric:${jei_version}")
+	if (project.recipe_viewer == "jei") {
+		// not transitive: the jar has everything, and its dependencies include the mojang named common-api again
+		modRuntimeOnly("mezz.jei:jei-${minecraft_version}-fabric:${jei_version}") {
+			transitive = false
+		}
+	}
 
 	// WTHIT - https://docs.bai.lol/wthit/plugin/getting_started/
 	// compile against the API
