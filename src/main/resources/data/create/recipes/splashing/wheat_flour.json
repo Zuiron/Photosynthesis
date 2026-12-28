@@ -1,21 +1,13 @@
 {
-  "type": "create:splashing",
-  "ingredients": [
-    {
-      "item": "minecraft:air"
-    }
-  ],
-  "results": [
-    {
-      "item": "minecraft:air"
-    }
-  ],
   "fabric:load_conditions": [
     {
-      "condition": "fabric:all_mods_loaded",
-      "values": [
-        "create"
-      ]
+      "condition": "fabric:not",
+      "value": {
+        "condition": "fabric:all_mods_loaded",
+        "values": [
+          "photosynthesis"
+        ]
+      }
     }
   ]
 }
