@@ -39,7 +39,7 @@ public class PlayerTickHandler implements ServerTickEvents.StartTick {
             for (ServerPlayerEntity player : server.getPlayerManager().getPlayerList()) {
 
                 if(player.isCreative() || player.isSpectator()) {
-                    break;
+                    continue;
                 }
 
                 float probability = 0.001f; //0.1%chance
