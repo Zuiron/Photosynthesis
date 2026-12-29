@@ -1,5 +1,13 @@
 # Changelog
 
+Photosynthesis 1.20.1-0.0.27
+- JEI support. All machine recipes now show in JEI as well as REI (needs JEI 15.20.0.106 or newer).
+- Possible fix for recipe errors that broke servers when Create is installed (#259).
+- Fixed thirst stopping for other players on a server when someone is in creative or spectator mode.
+- Added cake recipe for the oven (#238).
+- Added recipe for vanilla milk bucket: cow milk bucket + empty bucket (#254).
+- New wiki: https://github.com/Zuiron/Photosynthesis/wiki
+
 Photosynthesis 1.20.1-0.0.26
 - Updated fabric api, gradle and other dependencies
 - newest create version should now work.
